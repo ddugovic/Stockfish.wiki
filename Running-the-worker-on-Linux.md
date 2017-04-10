@@ -1,6 +1,6 @@
-### Requirements
+### Ubuntu 16.10 or later
 
-To use fishtest on a minimal Debian/Ubuntu Server ensure that your system meets the requirements:
+To use fishtest on a minimal Ubuntu Server 16.10 or 17.04 (the SPSA branch triggers a gcc bug in Ubuntu 16.04) ensure that your system meets the requirements:
 ```
 sudo apt update -y
 sudo apt install -y python git build-essential
@@ -36,7 +36,7 @@ http://35.161.250.236:6543/signup
 
 ## Launching the worker
 
-To launch the worker open a console window and run the following command (the suggested <CONCURRENCY> value for a PC with light load is the max number of physical cores - 1), providing your username and password.
+To launch the worker open a console window and run the following command, providing your username and password and the concurrency (the suggested max <CONCURRENCY> value for a PC with a light load is the number of physical cores - 1).
 
 ```
 sudo -i -u mvfishtest python fishtest-master/worker/worker.py --concurrency <CONCURRENCY> <USERNAME> <PASSWORD>
@@ -53,12 +53,12 @@ sudo -i -u mvfishtest nohup python fishtest-master/worker/worker.py &
 ```
 
 ### Running the worker on RHEL/CentOS
-Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC. It installs side-by-side seamlessly: https://access.redhat.com/documentation/en-US/Red_Hat_Developer_Toolset/2/html/User_Guide/sect-Red_Hat_Developer_Toolset-Install.html
+Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC. It installs side-by-side seamlessly: https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
 Then, create a file called launch_worker.sh, with these commands:
 ```
 #!/bin/bash
-source /opt/rh/devtoolset-6/enable
+source scl_source enable devtoolset-6
 sudo -i -u mvfishtest nohup python fishtest-master/worker/worker.py &
 ```
 And use that to launch the worker.
