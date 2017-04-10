@@ -1,1 +1,1 @@
-Welcome to the Stockfish wiki!
+Welcome to the Multi Variant Stockfish wiki!
