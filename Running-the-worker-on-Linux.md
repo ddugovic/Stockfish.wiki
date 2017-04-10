@@ -1,6 +1,6 @@
 ### Ubuntu 16.10 or later
 
-To use fishtest on a minimal Ubuntu Server 16.10 or 17.04 (the SPSA branch triggers a gcc bug in Ubuntu 16.04) ensure that your system meets the requirements:
+To use fishtest on a minimal Debian/Ubuntu Server (suggested Ubuntu 16.10 or later, the Stockfish tuning branch triggers a gcc bug in Ubuntu 16.04) ensure that your system meets the requirements:
 ```
 sudo apt update -y
 sudo apt install -y python git build-essential
