@@ -24,7 +24,7 @@ http://35.161.250.236:6543/signup
 
 ### MinGW-w64 & MSYS2
 
-MSYS2 is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64, to allow building of Windows applications which depend on traditionally UNIX tools to be present.
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
 1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
