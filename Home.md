@@ -17,7 +17,7 @@ In details the Fishtest worker will automatically connect to the server, downloa
 
 ## How to contribute
 
-I you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, follow the instructions to submit tests.
+I you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, follow the instructions in [[Creating my first test]] to submit tests.
 You can also contribute to [Multi Variant Fishtest](https://github.com/ianfab/fishtest).
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest.
