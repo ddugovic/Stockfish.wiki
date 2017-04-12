@@ -6,7 +6,7 @@ http://35.161.250.236:6543/signup
 
 ## Debian/Ubuntu
 
-To use fishtest on a minimal Debian/Ubuntu Serverinstall these packages:
+To use fishtest on a minimal Debian/Ubuntu Server install these packages:
 ```
 sudo apt update -y
 sudo apt install -y python build-essential unzip
