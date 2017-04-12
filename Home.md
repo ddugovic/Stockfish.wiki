@@ -1,4 +1,4 @@
-Welcome to the Multi Variant Stockfish Wiki!
+## Welcome to the Multi Variant Stockfish Wiki!
 
 Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/Stockfish) fork specialized to play some chess [variants](https://en.lichess.org/variant):
 - [Crazyhouse](https://en.lichess.org/variant/crazyhouse)
@@ -9,11 +9,18 @@ Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/S
 - [Losers](https://en.lichess.org/variant/antichess)
 - [Chess960](https://en.lichess.org/variant/chess960) (played natively by Stockfish)
 
+## How Fishtest works
+Developers submit patches with new idea that are tested using [Multi Variant Fishtest](http://35.161.250.236:6543/tests), a distributed task queue.
+CPU contributors install Fishtest on their computers to play some chess games in the background to help the developers testing ideas and improvements.
+
+In details the Fishtest worker will automatically connect to the server, download an opening book, the cutechess-cli chess game manager and the engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform. Then cutechess-cli start a batch of games and the results are uploaded on the server.
+
 ## How to contribute
 
-I you are a developer you can contribute some patches, these will be tested in [Multi Variant Fishtest](http://35.161.250.236:6543/tests), a distributed task queue.
+I you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, follow the instructions to submit tests.
+You can also contribute to [Multi Variant Fishtest](https://github.com/ianfab/fishtest).
 
-Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
+Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest.
 Instructions on how to connect you computer on the Fishtest network are given there:
 - [[Running the worker on Linux]]
 - [[Running the worker on Windows]]
