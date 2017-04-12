@@ -29,7 +29,7 @@ sudo -i -u mvfishtest unzip master.zip
 
 To run the worker with the output in console, write this mvfishtest.sh
 
-```
+```bash
 #!/bin/bash
 # usage: mvfishtest.sh  [<n_cores> <username> <password>]
 # <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
@@ -62,7 +62,7 @@ Since the default version of GCC does not support C++11, you can install the dev
 https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
 Then write this modified script mvfishtest.sh:
-```
+```bash
 #!/bin/bash
 # usage: mvfishtest.sh  [<n_cores> <username> <password>]
 # <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
