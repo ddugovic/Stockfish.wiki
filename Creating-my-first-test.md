@@ -26,7 +26,7 @@ Create a fork of the Multi Variant Stockfish repository at https://github.com/dd
 
 Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
 
-```
+```bash
 #!/bin/bash
 
 # change directory to the path of the script
@@ -206,21 +206,6 @@ We use these for almost all our tests. It is our workhorse, designed to commit o
 1. STC: SPRT(0, 10)
 1. LTC: SPRT(0, 10)
 
-**Pass-rate and Cost analysis:**
-
-BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
---------|-------|-------|-----|--------
--2|-1.2|-1.0|0.0%|6.0
--1|-0.6|-0.5|0.0%|8.2
-0|0.0|0.0|0.25%|12.9
-1|0.6|0.5|2.1%|25.5
-2|1.2|1.0|12.7%|53.5
-3|1.9|1.5|41.2%|84.2
-4|2.5|2.0|73.0%|88.7
-5|3.1|2.5|90.2%|74.0
-6|3.7|3.0|96.8%|58.6
-7|4.3|3.4|99.0%|47.1
-
 ### Parameter tweaks tests
 
 For parameters tweaks only, i.e. patches where the only change is in the value of one or more parameters, you can use the following (more sensitive) SPRT parameters. The rationale is that parameter tweaks do not introduces new code and usually a successful parameter tweak falls in the +1-3 ELO ball park.
@@ -234,20 +219,6 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 1. STC: SPRT(0, 4)
 1. LTC: SPRT(0, 4)
 
-**Expected pass-rate and cost**
-
-BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
---------|-------|-------|-----|--------
--2|-1.2|-1.0|0.0%|8.4
--1|-0.6|-0.5|0.0%|11.6
-0|0.0|0.0|0.25%|20.2
-1|0.6|0.5|3.5%|48.2
-2|1.2|1.0|25.0%|110.7
-3|1.9|1.5|66.1%|140.3
-4|2.5|2.0|90.2%|115.6
-5|3.1|2.5|97.5%|86.4
-6|3.7|3.0|99.4%|66.5
-7|4.3|3.4|99.9%|53.6  
 
 ### No-regression tests
 
@@ -255,20 +226,6 @@ These must be used for all simplifications, even one-liners, to test if the remo
 
 1. STC: SPRT(-10, 5)
 1. LTC: SPRT(10, 5)
-
-**Expected pass-rate and cost**
-
-BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
---------|-------|-------|-----|--------
--5|-3.1|-2.5|0.0%|8.3
--4|-2.5|-2.0|0.0%|11.6
--3|-1.9|-1.5|0.25%|20.2
--2|-1.2|-1.0|3.5%|48.2
--1|-0.6|-0.5|25.0%|110.5
-0|0.0|0.0|66.2%|140.7
-1|0.6|0.5|90.2%|115.5
-2|1.2|1.0|97.7%|86.5
-3|1.9|1.5|99.5%|66.6
 
 ### Non-functional changes
 
@@ -280,7 +237,67 @@ Send a pull request directly, explaining the rationale of your changes in the pu
 
 #### Speed optimization
 
-Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For linux/windows you can use [psybench](https://github.com/hazzl/pyshbench), for windows you can use [FishBench](https://github.com/zardav/FishBench/releases/latest). 
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows(MSYS2) you can use this script:
+
+```bash
+#!/bin/bash
+if [[ $# -ne 3 ]]; then
+  echo "usage:" $0 "base test n_runs"
+  echo "example:" $0 "./stockfish_base ./stockfish_test 10"
+  exit 1
+fi
+
+base=$1
+test=$2
+n_runs=$3
+
+# temporary files initialization
+cat /dev/null > base000.txt
+cat /dev/null > test000.txt
+cat /dev/null > tmp000.txt
+
+# preload of CPU/cache/memory
+($base bench >/dev/null 2>&1)&
+($test bench >/dev/null 2>&1)&
+wait
+
+# bench loop: SMP bench with background subshells
+for k in `seq 1 $n_runs`;
+  do
+    printf "run %3d /%3d\n" $k $n_runs
+
+    # swap the execution order to avoid bias
+    if [ $((k%2)) -eq 0 ];
+      then
+        ($base bench >/dev/null 2>> base000.txt)&
+        ($test bench >/dev/null 2>> test000.txt)&
+        wait
+      else
+        ($test bench >/dev/null 2>> test000.txt)&
+        ($base bench >/dev/null 2>> base000.txt)&
+        wait
+    fi
+  done
+
+# text processing to extract nps values
+cat base000.txt | grep second | grep -Eo '[0-9]{1,}' > base001.txt
+cat test000.txt | grep second | grep -Eo '[0-9]{1,}' > test001.txt
+
+for k in `seq 1 $n_runs`;
+  do
+    echo $k >> tmp000.txt
+  done
+
+printf "\nrun\tbase\ttest\tdiff\n"
+paste tmp000.txt base001.txt test001.txt | awk '{printf "%3d  %d  %d  %+d\n", $1, $2, $3, $3-$2}'
+paste base001.txt test001.txt | awk '{printf "%d\t%d\t%d\n", $1, $2, $2-$1}' > tmp000.txt
+
+# compute: sample mean, 1.96 * std of sample mean (95% sample means), speedup
+cat tmp000.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**2 ;sum3 += $3 ; sumq3 += $3**2 } END {printf "\nbase = %10d +/- %d\ntest = %10d +/- %d\ndiff = %10d +/- %d\nspeedup = %.6f\n\n", sum1/NR , NR/(NR-1)*sqrt(sumq1/NR - (sum1/NR)**2)/sqrt(NR)*1.96 , sum2/NR , NR/(NR-1)*sqrt(sumq2/NR - (sum2/NR)**2)/sqrt(NR)*1.96 , sum3/NR  , NR/(NR-1)*sqrt(sumq3/NR - (sum3/NR)**2)/sqrt(NR)*1.96 , (sum2 - sum1)/sum1 }'
+
+# remove temporary files 
+rm -f base000.txt test000.txt tmp000.txt base001.txt test001.txt
+```
 
 Then send us a pull request. We will verify the speed up, for 3 reasons:
 
