@@ -1,33 +1,38 @@
-### Setup Python on Windows
+## Get username/password for fishnet
+
+In case you have not done so already, create an account on fishtest choosing a username/password:
+
+http://35.161.250.236:6543/signup
+
+## Setup Python on Windows
 
 On Windows you will need to install Python 2.7.x (not 3.x series), choose 32 or 64 bit according your Windows version:
 * [Python 2.7.13 32-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.msi)
 * [Python 2.7.13 64-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.amd64.msi)
 
-### Setup fishtest
+## Setup fishtest
 
-You can download fishtest directly from Github:
+Download fishtest directly from Github:
 
 https://github.com/ianfab/fishtest/archive/master.zip
 
-or, in case you have a git installation, you can clone it.
 
-```
-git clone https://github.com/ianfab/fishtest.git
-```
+## MinGW-w64 & MSYS2
 
-### Get username/password for fishnet
+MinGW-w64 is a project created to support the GCC compiler on Windows systems, MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer), to allow building of Windows applications which depend on traditionally UNIX tools to be present.
+MSYS2 use *pacman* (from ARCH Linux distribution) as packages manager to install and to update packages.
 
-In case you have not done so already, get a new account/password on fishnet:
+MSYS2 provides 3 different shells:
+1. *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
+2. *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
+3. *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
 
-http://35.161.250.236:6543/signup
+The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
+ (*C:\msys32* for 32 bit Windows))
 
-### MinGW-w64 & MSYS2
-
-MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64, to allow building of Windows applications which depend on traditionally UNIX tools to be present.
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
-1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
+1. download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages (it is simple: a. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button b. open a *MSYS2 MinGW 64-bit* shell and update the others packages executing `pacman -Syuu`)
 
 2. install *make* and *MinGW* packages (64 bit or 32 bit according your operating system):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
