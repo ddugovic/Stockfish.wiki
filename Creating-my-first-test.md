@@ -1,0 +1,291 @@
+## Contributor Guidelines
+
+1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
+2. Even if a change passes the Fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
+3. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
+
+## Pull requests
+
+* Are up-to-date with current master.
+* Ideally consist of a single commit, consider rebasing your branch if it has a long history.
+* Employ a coding style that is similar to surrounding code, including white space.
+* Pass [continuous integration testing](https://github.com/ddugovic/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
+* The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* All patches that require testing (see below), also report the results obtained in [multi variant fishtest](http://35.161.250.236:6543/tests) at STC and LTC. e.g.
+````
+STC:
+LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
+Total: 90631 W: 16325 L: 16323 D: 57983
+````
+
+## Initial setup
+
+Create a fork of the Multi Variant Stockfish repository at https://github.com/ddugovic/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
+
+## Synchronize your master branch with the official master branch
+
+Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
+
+```
+#!/bin/bash
+
+# change directory to the path of the script
+cd "${0%/*}"
+
+# go to the src directory for Stockfish on my hard drive (edit accordingly)
+cd ./GitHub/stockfish/src
+
+echo
+echo "This command will sync with master of multi variant stockfish"
+echo
+
+echo "Adding Multi Variant Stockfish's public GitHub repository URL as a remote in my local git repository..."
+git remote add upstream https://github.com/ddugovic/Stockfish.git
+echo
+echo "Going to my local master branch..."
+git checkout master
+
+echo
+echo "Downloading Multi Variant Stockfish's branches and commits..."
+git fetch upstream
+
+echo
+echo "Updating my local master branch with the new commits from official Stockfish's master..."
+git reset --hard upstream/master
+
+echo
+echo "Pushing my local master branch to my online GitHub repository..."
+git push origin master --force
+
+echo
+echo "Compiling new master..."
+make clean
+make build ARCH=x86-64-modern -j 8
+
+echo
+echo "Done."
+```
+
+## Create your test
+
+### Standard tests
+
+1. In terminal, browse to the Stockfish folder
+2. Create a branch for your work `git checkout -b my_branch`
+3. Edit the Stockfish source to make your changes
+4. Compile the source with `make build ARCH=x86-64`
+5. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
+6. Commit your changes locally with `git commit -am "My commit message"`
+7. Push your branch to Github: `git push origin my_branch`
+
+### Tuning with SPSA
+
+1. In terminal, browse to the Stockfish folder
+2. Add the official repo as remote with 
+
+    ```
+    git remote add upstream https://github.com/ddugovic/Stockfish.git
+    ```
+
+3. Create your branch using this command 
+
+    ```
+    git fetch upstream tune:my_tuning_branch
+    ```
+
+ Change `my_tuning_branch` to whatever you want to name your branch.
+
+4. Switch to your newly created branch
+
+    ```
+    git checkout my_tuning_branch
+    ```
+
+5. Remove `const` qualifiers from the variables in the source code that you want to tune.
+6. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
+
+ ```c++
+ int myKing = 10, myQueen = 20; 
+ Score myBonus = S(5, 15); 
+ Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } }; 
+ ``` 
+ simply add the following line somewhere after it
+ ```c++
+ TUNE(myKing, myBonus, myValue);
+ ```
+ Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. 
+
+ You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
+
+ ```c++
+ TUNE(myKing);
+ ...
+ TUNE(myQueen, myValue); 
+ ```
+
+7. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
+ 
+ ```c++
+ TUNE(myKing, myBonus, myValue, my_post_update);
+ ```
+ You can add multiple functions and they will be called in the order you add them.
+
+8. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
+ 
+ ```c++
+ TUNE(SetRange(-100, 100), myKing, myQueen); 
+ ```
+ This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
+
+ ```c++
+ TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
+ ```
+ Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+
+ To return to range to default use `SetDefaultRange` 
+ ```c++
+ TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
+ ```
+ so that the range for `myQueen` is default.
+
+ Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
+
+9. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
+10. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
+11. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
+12. Commit your changes locally by running the command `git commit -am "My commit message"`
+13. Push your changes to Github with `git push origin my_tuning_branch`
+
+## Run your test
+
+### Standard tests
+
+1. Go to http://35.161.250.236:6543/tests/run
+1. Fill in test branch `passed_pawns` and test signature `4190940`
+1. Fill in base branch (usually master) and base signature (bench output for master branch)
+1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
+1. Fill in the notes describing your change
+1. Please follow the testing methodology below, unless you have a good reason to do differently.
+1. Click run test.
+1. If your STC test passes, you can move on to a LTC test (see below for parameters).
+1. If your LTC test passes, congratulations!  Now, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
+
+### SPSA tests
+1. Go to http://35.161.250.236:6543/tests/run
+1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
+1. Change `Test options` to read `Hash=128 nodestime=600`
+1. Set the time control to `20+0.2`
+1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
+
+ Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
+1. Leave "SPSA clipping" and "SPSA rounding" at their defaults ("old" and "deterministic") unless you have tried the defaults already and seen poor convergence.  These are experimental options which should be used with care; for more details please see https://groups.google.com/forum/#!topic/fishcooking/LT55ExR0m9U
+1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
+1. Fill in the notes describing your change
+1. Click run test.
+
+ Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
+
+## Testing methodology (or when should I change the standard parameters for tests?)
+
+Definitions:
+
+* *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at same number of processor instructions).
+* *simplification* = the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down.
+* *bug* = a bug which has been discussed in the Fishcooking forum and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
+* *hippopotamus* = a patch which adds at least 10 lines of code.
+* *STC* = Short time control (10+0.1)
+* *LTC* = Long time control (30+0.3)
+* *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
+
+The following recommendations to choose the right parameters can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
+
+### Standard tests
+
+We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
+
+1. STC: SPRT(0, 10)
+1. LTC: SPRT(0, 10)
+
+**Pass-rate and Cost analysis:**
+
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-2|-1.2|-1.0|0.0%|6.0
+-1|-0.6|-0.5|0.0%|8.2
+0|0.0|0.0|0.25%|12.9
+1|0.6|0.5|2.1%|25.5
+2|1.2|1.0|12.7%|53.5
+3|1.9|1.5|41.2%|84.2
+4|2.5|2.0|73.0%|88.7
+5|3.1|2.5|90.2%|74.0
+6|3.7|3.0|96.8%|58.6
+7|4.3|3.4|99.0%|47.1
+
+### Parameter tweaks tests
+
+For parameters tweaks only, i.e. patches where the only change is in the value of one or more parameters, you can use the following (more sensitive) SPRT parameters. The rationale is that parameter tweaks do not introduces new code and usually a successful parameter tweak falls in the +1-3 ELO ball park.
+
+Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
+
+   - Maximum 2 patches per union
+   - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
+
+
+1. STC: SPRT(0, 4)
+1. LTC: SPRT(0, 4)
+
+**Expected pass-rate and cost**
+
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-2|-1.2|-1.0|0.0%|8.4
+-1|-0.6|-0.5|0.0%|11.6
+0|0.0|0.0|0.25%|20.2
+1|0.6|0.5|3.5%|48.2
+2|1.2|1.0|25.0%|110.7
+3|1.9|1.5|66.1%|140.3
+4|2.5|2.0|90.2%|115.6
+5|3.1|2.5|97.5%|86.4
+6|3.7|3.0|99.4%|66.5
+7|4.3|3.4|99.9%|53.6  
+
+### No-regression tests
+
+These must be used for all simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
+
+1. STC: SPRT(-10, 5)
+1. LTC: SPRT(10, 5)
+
+**Expected pass-rate and cost**
+
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-5|-3.1|-2.5|0.0%|8.3
+-4|-2.5|-2.0|0.0%|11.6
+-3|-1.9|-1.5|0.25%|20.2
+-2|-1.2|-1.0|3.5%|48.2
+-1|-0.6|-0.5|25.0%|110.5
+0|0.0|0.0|66.2%|140.7
+1|0.6|0.5|90.2%|115.5
+2|1.2|1.0|97.7%|86.5
+3|1.9|1.5|99.5%|66.6
+
+### Non-functional changes
+
+If your patch is a non functional change, you usually do not need to run it through fishtest.
+
+#### Code refactoring
+
+Send a pull request directly, explaining the rationale of your changes in the pull request.
+
+#### Speed optimization
+
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For linux/windows you can use [psybench](https://github.com/hazzl/pyshbench), for windows you can use [FishBench](https://github.com/zardav/FishBench/releases/latest). 
+
+Then send us a pull request. We will verify the speed up, for 3 reasons:
+
+1. The speedup needs to be statistically significant and not just random noise.
+2. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
+3. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
+
+If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 10] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
