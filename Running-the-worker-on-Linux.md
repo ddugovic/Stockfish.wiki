@@ -1,6 +1,6 @@
 ## Get username/password for fishnet
 
-In case you have not done so already, create an account on fishtest choosing an username/password:
+Create an account on fishtest choosing an username/password:
 
 http://35.161.250.236:6543/signup
 
