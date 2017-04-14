@@ -10,8 +10,11 @@ Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/S
 - [Chess960](https://en.lichess.org/variant/chess960) (played natively by Stockfish)
 
 ## How Fishtest works
-Developers submit patches for Stockfish with new idea that are tested using [Multi Variant Fishtest](http://35.161.250.236:6543/tests), a chess testing framework that collects game results from workers.
-CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing ideas and improvements.
+[Multi Variant Fishtest](https://github.com/ianfab/fishtest) is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
+
+http://35.161.250.236:6543/tests
+
+Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
 The fishtest worker:
 * automatically connects to the server to download: a chess opening book, the cutechess-cli chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform
@@ -23,8 +26,7 @@ The fishtest worker:
 If you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
 You can also contribute to improve [Multi Variant Fishtest](https://github.com/ianfab/fishtest).
 
-Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest.
-Instructions on how to connect you computer on the Fishtest network are given there:
+Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
 - [[Running the worker on Linux]]
 - [[Running the worker on Windows]]
 
