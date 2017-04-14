@@ -7,6 +7,7 @@ Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/S
 - [King of the Hill](https://en.lichess.org/variant/kingOfTheHill)
 - [Racing Kings](https://en.lichess.org/variant/racingKings)
 - [Losers](https://en.lichess.org/variant/antichess)
+- [Three-Check](https://de.lichess.org/variant/threeCheck)
 - [Chess960](https://en.lichess.org/variant/chess960) (played natively by Stockfish)
 
 ## How Fishtest works
