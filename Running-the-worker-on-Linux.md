@@ -11,7 +11,7 @@ To use fishtest on a minimal Debian/Ubuntu Server install these packages:
 sudo apt update -y
 sudo apt install -y python build-essential unzip
 ```
-Ubuntu 16.04 is not suggested, the Stockfish tuning branch triggers a gcc bug. As workaround write a custom_make.txt with  `make build (...)` instead of `make profile-build (...)` 
+Ubuntu 16.04 is not suggested, the Stockfish tuning branch triggers a gcc bug. As workaround write a custom_make.txt with  `make build (...)` instead of `make profile-build (...)` but this slow down a bit the worker.
 
 ## Setup fishtest
 
