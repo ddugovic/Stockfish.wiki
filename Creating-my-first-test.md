@@ -1,8 +1,9 @@
 ## Contributor Guidelines
 
-1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
-2. Even if a change passes the Fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
-3. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
+1. Keep your patch concise and well-formatted: http://tirania.org/blog/archive/2010/Dec-31.html
+2. Even if a patch passes the Fishtest tests, there it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a large benefit to be considered.
+3. Submit each idea individually as its own patch. (Parameter tweaks which support an idea are OK, except for bugfixes.)
+4. Non-functional patches need only demonstrate a speedup (benchmark numbers remain constant except for explicitly approved bugfixes).
 
 ## Pull requests
 
