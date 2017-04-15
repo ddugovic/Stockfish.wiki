@@ -10,6 +10,12 @@ Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/S
 - [Three-Check](https://de.lichess.org/variant/threeCheck)
 - [Chess960](https://en.lichess.org/variant/chess960) (played natively by Stockfish)
 
+Multi Variant Stockfish is currently used in these [lichess.org](https://en.lichess.org/) projects: 
+* [lichess.org custom Stockfish](https://github.com/niklasf/Stockfish): as engine used to play against the users on lichess.org
+* [fishnet: distributed Stockfish analysis for lichess.org](https://github.com/niklasf/fishnet): as engine running on contributed remote servers for games analysis on lichess.org
+* [PNaCl Stockfish](https://github.com/niklasf/stockfish.pexe): as engine running in Chrome browser for your personal games analysis
+
+
 ## How Fishtest works
 [Multi Variant Fishtest](https://github.com/ianfab/fishtest) is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
 
