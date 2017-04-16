@@ -32,6 +32,7 @@ The fishtest worker:
 
 If you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
 You can also contribute to improve [Multi Variant Fishtest](https://github.com/ianfab/fishtest).
+To test some patch locally on your pc follow [[Installing a development multi variant fishtest server on Ubuntu]].
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
 - [[Running the worker on Linux]]
