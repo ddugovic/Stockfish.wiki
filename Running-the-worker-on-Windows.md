@@ -31,9 +31,9 @@ https://github.com/ianfab/fishtest/archive/master.zip
 MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses *pacman* (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
 
 MSYS2 provides 3 different shells:
-1. *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
-2. *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
-3. *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
+* *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
+* *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
+* *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
 
 The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
  (*C:\msys32* for 32 bit Windows)
