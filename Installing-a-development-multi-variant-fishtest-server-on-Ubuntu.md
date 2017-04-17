@@ -61,8 +61,8 @@ Instructions to install a development multi variant fishtest server, tested work
   # write and apply a patch to make pserve working.
   # with Pyramid 1.8.x the pserve options --monitor-restart was dropped.
   # see http://docs.pylonsproject.org/projects/pyramid/en/latest/pscripts/pserve.html
-  # this patch serves until pull #106 will be merged
-  # https://github.com/glinscott/fishtest/pull/106
+  # this patch serves until pull #2 will be merged
+  # https://github.com/ianfab/fishtest/pull/2
   
   cat << EOF > pserve.patch
   diff -Naur fishtest-master/fishtest/start.sh fishtest/fishtest/start.sh
