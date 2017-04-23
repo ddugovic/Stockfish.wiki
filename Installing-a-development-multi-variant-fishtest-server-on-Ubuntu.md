@@ -80,7 +80,6 @@ Instructions to install a development multi variant fishtest server, tested work
   WantedBy=multi-user.target
   EOF
 
-
   # install also fishtest debug as systemd service
   cat << EOF > /etc/systemd/system/fishtest_dbg.service
   [Unit]
