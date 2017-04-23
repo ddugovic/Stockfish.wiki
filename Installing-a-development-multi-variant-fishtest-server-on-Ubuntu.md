@@ -86,7 +86,7 @@ Instructions to install a development multi variant fishtest server, tested work
   Description=Fishtest Server Debug: connect on port 6542
   
   [Service]
-  Type=forking
+  Type=simple
   ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
   User=fishtest
   WorkingDirectory=/home/fishtest/fishtest/fishtest
@@ -120,10 +120,14 @@ Instructions to install a development multi variant fishtest server, tested work
   python worker.py --host <ip_address> --port 6543 --concurrency <n_cores> <username> <password>
   ```
 
-6. To debug the server, login on Ubuntu, start the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
+6. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
 
   ```
+  # start the debug session
   sudo systemctl start fishtest_dbg.service
+  
+  # stop the debug session
+  sudo systemctl stop fishtest_dbg.service
   ```
 
 7. Some notes:
