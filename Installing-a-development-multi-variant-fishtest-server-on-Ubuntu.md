@@ -56,26 +56,6 @@ Instructions to install a development multi variant fishtest server, tested work
      return config.make_wsgi_app()
   EOF
   sudo -i -u fishtest patch -p0 < users.patch 
-  
-  
-  # write and apply a patch to make pserve working.
-  # with Pyramid 1.8.x the pserve options --monitor-restart was dropped.
-  # see http://docs.pylonsproject.org/projects/pyramid/en/latest/pscripts/pserve.html
-  # this patch serves until pull #2 will be merged
-  # https://github.com/ianfab/fishtest/pull/2
-  
-  cat << EOF > pserve.patch
-  diff -Naur fishtest-master/fishtest/start.sh fishtest/fishtest/start.sh
-  --- fishtest-master/fishtest/start.sh   2017-02-16 17:24:54.000000000 -0800
-  +++ fishtest/fishtest/start.sh  2017-04-16 06:58:11.841925890 -0700
-  @@ -4,4 +4,4 @@
-   pkill -f pserve
-  
-   cd /home/fishtest/fishtest/fishtest
-  -nohup pserve --monitor-restart production.ini >nohup.out &
-  +nohup pserve production.ini >nohup.out &
-  EOF
-  sudo -i -u fishtest patch -p0 < pserve.patch
    
   # setup fishtest
   cd /home/fishtest/fishtest/fishtest
@@ -83,8 +63,47 @@ Instructions to install a development multi variant fishtest server, tested work
   cat /dev/null > /home/fishtest/fishtest.secret
   chown fishtest:fishtest /home/fishtest/fishtest.secret
   
+  # install fishtest as systemd service
+  cat << EOF > /etc/systemd/system/fishtest.service
+  [Unit]
+  Description=Fishtest Server: connect to port 6543
+  
+  [Service]
+  Type=forking
+  ExecStart=/home/fishtest/fishtest/fishtest/start.sh
+  Restart=on-failure
+  RestartSec=3
+  User=fishtest
+  WorkingDirectory=/home/fishtest/fishtest/fishtest
+  
+  [Install]
+  WantedBy=multi-user.target
+  EOF
+
+
+  # install also fishtest debug as systemd service
+  cat << EOF > /etc/systemd/system/fishtest_dbg.service
+  [Unit]
+  Description=Fishtest Server Debug: connect on port 6542
+  
+  [Service]
+  Type=forking
+  ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
+  User=fishtest
+  WorkingDirectory=/home/fishtest/fishtest/fishtest
+  
+  [Install]
+  WantedBy=multi-user.target
+  EOF
+
+  # enable the autostart for fishtest.service
+  systemctl daemon-reload
+  systemctl enable fishtest.service
+
   # start fishtest server
-  sudo -i -u fishtest /home/fishtest/fishtest/fishtest/start.sh
+  systemctl start fishtest.service
+  
+
   ```
 
 3. Run the setup script using sudo
@@ -102,12 +121,10 @@ Instructions to install a development multi variant fishtest server, tested work
   python worker.py --host <ip_address> --port 6543 --concurrency <n_cores> <username> <password>
   ```
 
-6. To debug the server, login on Ubuntu, run *start_dev.sh* using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
+6. To debug the server, login on Ubuntu, start the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
 
   ```
-  sudo su - fishtest
-  cd fishtest/fishtest
-  start_dev.sh
+  sudo systemctl start fishtest_dbg.service
   ```
 
 7. Some notes:
