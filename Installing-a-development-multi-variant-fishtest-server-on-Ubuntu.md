@@ -67,6 +67,7 @@ Instructions to install a development multi variant fishtest server, tested work
   cat << EOF > /etc/systemd/system/fishtest.service
   [Unit]
   Description=Fishtest Server: connect to port 6543
+  After=multi-user.target
   
   [Service]
   Type=forking
@@ -77,14 +78,15 @@ Instructions to install a development multi variant fishtest server, tested work
   WorkingDirectory=/home/fishtest/fishtest/fishtest
   
   [Install]
-  WantedBy=multi-user.target
+  WantedBy=graphical.target
   EOF
 
   # install also fishtest debug as systemd service
   cat << EOF > /etc/systemd/system/fishtest_dbg.service
   [Unit]
   Description=Fishtest Server Debug: connect to port 6542
-  
+  After=multi-user.target
+    
   [Service]
   Type=simple
   ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
@@ -92,7 +94,7 @@ Instructions to install a development multi variant fishtest server, tested work
   WorkingDirectory=/home/fishtest/fishtest/fishtest
   
   [Install]
-  WantedBy=multi-user.target
+  WantedBy=graphical.target
   EOF
 
   # enable the autostart for fishtest.service
