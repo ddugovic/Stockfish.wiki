@@ -38,9 +38,9 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
 
   # update and install packages
   pacman -S --noconfirm git make mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
-  git clone https://github.com/cutechess/cutechess.git
 
   #  build cutechess-cli and cutechess
+  git clone https://github.com/cutechess/cutechess.git
   cd cutechess
   C:/msys64/mingw64/qt5-static/bin/qmake.exe -config release
   make
