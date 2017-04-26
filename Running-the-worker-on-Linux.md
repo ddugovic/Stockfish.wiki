@@ -33,8 +33,8 @@ To run the worker with the output in console, write this mvfishtest.sh
 #!/bin/bash
 # usage: mvfishtest.sh  [<n_cores> <username> <password>]
 # <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
-# <username>: username on fishtest
-# <password>: password on fishtest
+# <username>: username on fishtest (to be enclosed in quote if contains special characters)
+# <password>: password on fishtest (to be enclosed in quote if contains special characters)
 # The three parameters are mandatory only for the first execution
 
 if [ $# -gt 0 ]; then
@@ -66,16 +66,20 @@ Then write this modified script mvfishtest.sh:
 #!/bin/bash
 # usage: mvfishtest.sh  [<n_cores> <username> <password>]
 # <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
-# <username>: username on fishtest
-# <password>: password on fishtest
+# <username>: username on fishtest (to be enclosed in quote if contains special characters)
+# <password>: password on fishtest (to be enclosed in quote if contains special characters)
 # The three parameters are mandatory only for the first execution
 
-source scl_source enable devtoolset-6
-
 if [ $# -gt 0 ]; then
-  sudo -i -u mvfishtest python fishtest-master/worker/worker.py --concurrency $1 $2 $3
+  sudo -i -u mvfishtest << EOF
+source scl_source enable devtoolset-6
+python fishtest-master/worker/worker.py --concurrency $1 "$2" "$3"
+EOF
 else
-  sudo -i -u mvfishtest python fishtest-master/worker/worker.py
+  sudo -i -u mvfishtest << EOF
+source scl_source enable devtoolset-6
+python fishtest-master/worker/worker.py
+EOF
 fi
 ```
 
