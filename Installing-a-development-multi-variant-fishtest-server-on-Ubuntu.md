@@ -31,11 +31,11 @@ Instructions to install a development multi variant fishtest server, tested work
   sudo -i -u fishtest mv fishtest-master fishtest
   
   
-  # write and apply a patch to add some default users:
+  # apply a patch to add some default users:
   # "user00" (with password "user00"), as approver
   # "user01" (with password "user01"), as normal user
   
-  cat << EOF > users.patch
+  sudo -i -u fishtest patch -p0 << EOF
   diff -Naur fishtest-master/fishtest/fishtest/__init__.py fishtest/fishtest/fishtest/__init__.py
   --- fishtest-master/fishtest/fishtest/__init__.py	2016-01-03 18:42:35.000000000 +0100
   +++ fishtest/fishtest/fishtest/__init__.py	2016-01-06 22:12:12.404453300 +0100
@@ -55,8 +55,8 @@ Instructions to install a development multi variant fishtest server, tested work
   +  
      return config.make_wsgi_app()
   EOF
-  sudo -i -u fishtest patch -p0 < users.patch 
-   
+  
+     
   # setup fishtest
   cd /home/fishtest/fishtest/fishtest
   python setup.py develop
@@ -110,7 +110,7 @@ Instructions to install a development multi variant fishtest server, tested work
 3. Run the setup script using sudo
 
   ```
-  sudo bash setup-fishtest.sh
+  sudo -H bash setup-fishtest.sh
   ```
 
 4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543/login) and create some tests with these users:
