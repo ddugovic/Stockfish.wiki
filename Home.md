@@ -19,11 +19,11 @@ If you are interested to play only Chess and/or Chess960 at maximum strength lev
 
 ## Multi Variant Stockfish project goal and workflow
 
-The project has the goal of develops some chess variants not played natively by Stockfish: patches about chess or chess960 will be never committed in this project.
+The project has the goal to develop some chess variants not played natively by Stockfish: patches about chess or chess960 will be never committed in this project.
 
-Each patch with new idea or improvement is tested with Multi Variant Fishtest, in order to merge only code proved to add strength.
+Each patch with new idea or improvement is tested with Multi Variant Fishtest, in order to merge only code proved to add playing strength.
 
-Once at month the maintainers merge the Official Stockfish new patches and start, for each variant, a regression test:
+Once at month the maintainers routinely merge the Official Stockfish new patches and start, for each variant, a regression test:
 - to check if some upstream patches are a regression for the variant
 - to measure the improvement of the variant
 
@@ -43,10 +43,9 @@ The fishtest worker:
 ## How to contribute
 
 If you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
-You can also contribute to improve [Multi Variant Fishtest](https://github.com/ianfab/fishtest).
-To test a patch locally on your computer, simply follow [[Installing a development multi variant fishtest server on Ubuntu]].
+You can also contribute to improve [Multi Variant Fishtest](https://github.com/ianfab/fishtest), to test a patch locally on your computer simply follow [[Installing a development multi variant fishtest server on Ubuntu]].
 
-Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
+Even if you don't know programming yet, you can help the Multi Variant Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
 - [[Running the worker on Linux]]
 - [[Running the worker on Windows]]
 
