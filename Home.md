@@ -24,8 +24,8 @@ The project has the goal to develop and to improve the playing strength of some 
 Each patch with a new idea or an improvement for a variant, is tested with Multi Variant Fishtest, in order to merge only code statistically proved to improve the variant playing strength.
 
 Once at month the maintainers will merge the Official Stockfish new patches to keep up to date also the playing strength for Chess and Chess960, and will start, for each variant, a regression test:
-- to measure the improvement of the playing strength of the variant thanks to the patches committed to Multi Variant Stockfish
-- to spot up some upstream patches that could be a regression for the variant
+- to measure the improvement of the playing strength of the variant thanks to the patches committed to Multi Variant Stockfish.
+- to spot up some upstream patches that could be a regression for the variant.
 
 ## How Multi Variant Fishtest works
 
@@ -36,9 +36,9 @@ http://35.161.250.236:6543/tests
 Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
 The fishtest worker:
-- automatically connects to the server to download: a chess opening book, the [cutechess-cli](https://github.com/ddugovic/Stockfish/wiki/How-To-build-cutechess-with-Qt-5-static) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform
-- starts a batch of games using cutechess-cli
-- uploads the games results on the server
+- automatically connects to the server to download: a chess opening book, the [cutechess-cli](https://github.com/ddugovic/Stockfish/wiki/How-To-build-cutechess-with-Qt-5-static) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform.
+- starts a batch of games using cutechess-cli.
+- uploads the games results on the server.
 
 ## How to contribute
 
