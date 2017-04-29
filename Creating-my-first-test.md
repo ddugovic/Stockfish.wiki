@@ -1,9 +1,9 @@
 ## Contributor Guidelines
 
-1. Keep your patch concise and well-formatted: http://tirania.org/blog/archive/2010/Dec-31.html
+1. Keep your patch concise and well-formatted.
 2. Even if a patch passes the Fishtest tests, there it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a large benefit to be considered.
-3. Submit each idea individually as its own patch. (Parameter tweaks which support an idea are OK, except for bugfixes.)
-4. Non-functional patches need only demonstrate a speedup (benchmark numbers remain constant except for explicitly approved bugfixes).
+3. Submit each idea individually as its own patch. (Parameter tweaks which support an idea are OK, except for bugfixes).
+4. Non-functional patches need only to demonstrate a speedup (benchmark numbers remain constant except for explicitly approved bugfixes).
 
 ## Pull requests
 
@@ -15,56 +15,34 @@
 * All patches that require testing (see below), also report the results obtained in [multi variant fishtest](http://35.161.250.236:6543/tests) at STC and LTC. e.g.
 ````
 STC:
-LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
-Total: 90631 W: 16325 L: 16323 D: 57983
+LLR: 2.96 (-2.94,2.94) [0.00,10.00]
+Total: 6979 W: 3553 L: 3351 D: 75
 ````
 
 ## Initial setup
 
-Create a fork of the Multi Variant Stockfish repository at https://github.com/ddugovic/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
+Create a fork of the [Multi Variant Stockfish GitHub repository](https://github.com/ddugovic/Stockfish) and create a git local clone of your forked version, GitHub has a [good tutorial](https://help.github.com/articles/fork-a-repo) on this process. If you need some help with git, git has a [great documentation](https://git-scm.com/doc).
 
-## Synchronize your master branch with the official master branch
+## Synchronize with the Multi Variant master branch
 
-Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
+Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the Multi Variant Stockfish master branch. You can use a local script, view the following example.
 
 ```bash
 #!/bin/bash
+# sync-with-mvsf.sh
+# usage: bash sync-with-mvsf.sh 
+# synchronize the local git and personal GitHub repository
+# with Multi Variant Stockfish GitHub repository
 
-# change directory to the path of the script
-cd "${0%/*}"
+# go to the src directory for Multi Variant Stockfish (edit to reflect your installation)
+cd ./GitHub/Stockfish/src
 
-# go to the src directory for Stockfish on my hard drive (edit accordingly)
-cd ./GitHub/stockfish/src
-
-echo
-echo "This command will sync with master of multi variant stockfish"
-echo
-
-echo "Adding Multi Variant Stockfish's public GitHub repository URL as a remote in my local git repository..."
-git remote add upstream https://github.com/ddugovic/Stockfish.git
-echo
-echo "Going to my local master branch..."
+# update the local master branch with the new commits from Multi Variant Stockfish's master
+# then and push them to the personal GitHub
 git checkout master
-
-echo
-echo "Downloading Multi Variant Stockfish's branches and commits..."
 git fetch upstream
-
-echo
-echo "Updating my local master branch with the new commits from official Stockfish's master..."
 git reset --hard upstream/master
-
-echo
-echo "Pushing my local master branch to my online GitHub repository..."
 git push origin master --force
-
-echo
-echo "Compiling new master..."
-make clean
-make build ARCH=x86-64-modern -j 8
-
-echo
-echo "Done."
 ```
 
 ## Create your test
@@ -77,85 +55,68 @@ echo "Done."
 4. Compile the source with `make build ARCH=x86-64`
 5. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
 6. Commit your changes locally with `git commit -am "My commit message"`
-7. Push your branch to Github: `git push origin my_branch`
+7. Push your branch to GitHub: `git push origin my_branch`
 
 ### Tuning with SPSA
 
 1. In terminal, browse to the Stockfish folder
-2. Add the official repo as remote with 
-
-    ```
-    git remote add upstream https://github.com/ddugovic/Stockfish.git
-    ```
-
-3. Create your branch using this command 
-
-    ```
-    git fetch upstream tune:my_tuning_branch
-    ```
-
- Change `my_tuning_branch` to whatever you want to name your branch.
-
-4. Switch to your newly created branch
-
-    ```
-    git checkout my_tuning_branch
-    ```
-
+2. Add the official repo as remote with `git remote add upstream https://github.com/ddugovic/Stockfish.git`
+3. Create your branch using this command `git fetch upstream tune:my_tuning_branch`. Change `my_tuning_branch` to whatever you want to name your branch.
+4. Switch to your newly created branch `git checkout my_tuning_branch`
 5. Remove `const` qualifiers from the variables in the source code that you want to tune.
 6. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
- ```c++
- int myKing = 10, myQueen = 20; 
- Score myBonus = S(5, 15); 
- Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } }; 
- ``` 
- simply add the following line somewhere after it
- ```c++
- TUNE(myKing, myBonus, myValue);
- ```
- Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. 
-
- You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
-
- ```c++
- TUNE(myKing);
- ...
- TUNE(myQueen, myValue); 
- ```
-
+   ```c++
+   int myKing = 10, myQueen = 20; 
+   Score myBonus = S(5, 15); 
+   Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } }; 
+   ``` 
+   simply add the following line somewhere after it
+   ```c++
+   TUNE(myKing, myBonus, myValue);
+   ```
+   Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. 
+   
+   You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
+   
+   ```c++
+   TUNE(myKing);
+   ...
+   TUNE(myQueen, myValue); 
+   ```
+   
 7. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
  
- ```c++
- TUNE(myKing, myBonus, myValue, my_post_update);
- ```
- You can add multiple functions and they will be called in the order you add them.
+   ```c++
+   TUNE(myKing, myBonus, myValue, my_post_update);
+   ```
+   You can add multiple functions and they will be called in the order you add them.
 
 8. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
- ```c++
- TUNE(SetRange(-100, 100), myKing, myQueen); 
- ```
- This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
-
- ```c++
- TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
- ```
- Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
-
- To return to range to default use `SetDefaultRange` 
- ```c++
- TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
- ```
- so that the range for `myQueen` is default.
-
- Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
+   ```c++
+   TUNE(SetRange(-100, 100), myKing, myQueen); 
+   ```
+   This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
+   
+   ```c++
+   TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
+   ```
+   Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+   
+   To return to range to default use `SetDefaultRange` 
+   ```c++
+   TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
+   ```
+   so that the range for `myQueen` is default.
+   
+   Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
 
 9. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
 10. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
 11. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
 12. Commit your changes locally by running the command `git commit -am "My commit message"`
-13. Push your changes to Github with `git push origin my_tuning_branch`
+13. Push your changes to GitHub with `git push origin my_tuning_branch`
 
 ## Run your test
 
@@ -169,7 +130,7 @@ echo "Done."
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
 1. If your STC test passes, you can move on to a LTC test (see below for parameters).
-1. If your LTC test passes, congratulations!  Now, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
+1. If your LTC test passes, congratulations! Now, please create a pull request against the [Multi Variant Stockfish repository](https://github.com/ddugovic/Stockfish), so your changes can be code reviewed. Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ### SPSA tests
 1. Go to http://35.161.250.236:6543/tests/run
@@ -226,7 +187,7 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 These must be used for all simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
 1. STC: SPRT(-10, 5)
-1. LTC: SPRT(10, 5)
+1. LTC: SPRT(-10, 5)
 
 ### Non-functional changes
 
