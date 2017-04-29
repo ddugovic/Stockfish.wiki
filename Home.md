@@ -15,11 +15,11 @@ Multi Variant Stockfish is currently used in these [lichess.org](https://en.lich
 - [fishnet: distributed Stockfish analysis for lichess.org](https://github.com/niklasf/fishnet): as engine running on contributed remote servers for games analysis on lichess.org
 - [PNaCl Stockfish](https://github.com/niklasf/stockfish.pexe): as engine running in Chrome browser for your personal games analysis
 
-If you are interested to play only Chess and/or Chess960 at maximum strength level possible, please use Official Stockfish, it is a bit faster than Multi Variant Fishtest.
+If you are interested to play only Chess and/or Chess960, or to play Chess and/or Chess960 at maximum strength level possible, simply use Official Stockfish. Multi Variant Stockfish, though using the same code base, is a bit slower.
 
 ## Multi Variant Stockfish project goal and workflow
 
-The project has the goal to develop some chess variants not played natively by Stockfish: patches about chess or chess960 will be never committed in this project.
+The project has the goal to develop and improves some chess variants not played natively by Stockfish: patches about chess or chess960 will be never committed in this project.
 
 Each patch with new idea or improvement is tested with Multi Variant Fishtest, in order to merge only code proved to add playing strength.
 
