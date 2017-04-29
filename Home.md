@@ -1,22 +1,34 @@
 ## Welcome to the Multi Variant Stockfish Wiki!
 
-Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/Stockfish) fork specialized to play some chess [variants](https://en.lichess.org/variant):
+Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/Stockfish) fork specialized to play chess and some chess [variants](https://en.lichess.org/variant):
 - [Crazyhouse](https://en.lichess.org/variant/crazyhouse)
 - [Atomic](https://en.lichess.org/variant/atomic)
 - [Horde](https://en.lichess.org/variant/horde)
 - [King of the Hill](https://en.lichess.org/variant/kingOfTheHill)
 - [Racing Kings](https://en.lichess.org/variant/racingKings)
 - [Losers](https://en.lichess.org/variant/antichess)
-- [Three-Check](https://de.lichess.org/variant/threeCheck)
-- [Chess960](https://en.lichess.org/variant/chess960) (played natively by Stockfish)
+- [Three-Check](https://en.lichess.org/variant/threeCheck)
+- [Chess960](https://en.lichess.org/variant/chess960) (played natively by Official Stockfish)
 
 Multi Variant Stockfish is currently used in these [lichess.org](https://en.lichess.org/) projects: 
-* [lichess.org custom Stockfish](https://github.com/niklasf/Stockfish): as engine used to play against the users on lichess.org
-* [fishnet: distributed Stockfish analysis for lichess.org](https://github.com/niklasf/fishnet): as engine running on contributed remote servers for games analysis on lichess.org
-* [PNaCl Stockfish](https://github.com/niklasf/stockfish.pexe): as engine running in Chrome browser for your personal games analysis
+- [lichess.org custom Stockfish](https://github.com/niklasf/Stockfish): as engine used to play against the users on lichess.org
+- [fishnet: distributed Stockfish analysis for lichess.org](https://github.com/niklasf/fishnet): as engine running on contributed remote servers for games analysis on lichess.org
+- [PNaCl Stockfish](https://github.com/niklasf/stockfish.pexe): as engine running in Chrome browser for your personal games analysis
 
+If you are interested to play only Chess and/or Chess960 at maximum strength level possible, please use Official Stockfish, it is a bit faster than Multi Variant Fishtest.
 
-## How Fishtest works
+## Multi Variant Stockfish project goal and workflow
+
+The project has the goal of develops some chess variants not played natively by Stockfish: patches about chess or chess960 will be never committed in this project.
+
+Each patch with new idea or improvement is tested with Multi Variant Fishtest, in order to merge only code proved to add strength.
+
+Once at month the maintainers merge the Official Stockfish new patches and start, for each variant, a regression test:
+- to check if some upstream patches are a regression for the variant
+- to measure the improvement of the variant
+
+## How Multi Variant Fishtest works
+
 [Multi Variant Fishtest](https://github.com/ianfab/fishtest) is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
 
 http://35.161.250.236:6543/tests
@@ -24,9 +36,9 @@ http://35.161.250.236:6543/tests
 Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
 The fishtest worker:
-* automatically connects to the server to download: a chess opening book, the [cutechess-cli](https://github.com/ddugovic/Stockfish/wiki/How-To-build-cutechess-with-Qt-5-static) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform
-* starts a batch of games using cutechess-cli
-* uploads the games results on the server
+- automatically connects to the server to download: a chess opening book, the [cutechess-cli](https://github.com/ddugovic/Stockfish/wiki/How-To-build-cutechess-with-Qt-5-static) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform
+- starts a batch of games using cutechess-cli
+- uploads the games results on the server
 
 ## How to contribute
 
