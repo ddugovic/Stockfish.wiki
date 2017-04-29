@@ -19,13 +19,13 @@ If you are interested to play only Chess and/or Chess960, or to play Chess and/o
 
 ## Multi Variant Stockfish project goal and workflow
 
-The project has the goal to develop and to improve the playing strength of some chess variants not already played natively by Stockfish: patches about Chess or Chess960 will be never committed in this project.
+The project has the goal to develop and to improve the playing strength of some chess variants not already played natively by Stockfish.
 
-Each patch with new idea or improvement is tested with Multi Variant Fishtest, in order to merge only code statistically proved to improve playing strength.
+Each patch with a new idea or an improvement for a variant, is tested with Multi Variant Fishtest, in order to merge only code statistically proved to improve the variant playing strength.
 
-Once at month the maintainers routinely merge the Official Stockfish new patches and start, for each variant, a regression test:
-- to check if some upstream patches are a regression for the variant
-- to measure the improvement of the playing strength of the variant
+Once at month the maintainers will merge the Official Stockfish new patches to keep up to date also the playing strength for Chess and Chess960, and will start, for each variant, a regression test:
+- to measure the improvement of the playing strength of the variant thanks to the patches committed to Multi Variant Stockfish
+- to spot up some upstream patches that could be a regression for the variant
 
 ## How Multi Variant Fishtest works
 
