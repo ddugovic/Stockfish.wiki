@@ -1,15 +1,15 @@
-## Get username/password for fishnet
+## Get username/password for Multi Variant Fishtest
 
-Create an account on fishtest choosing an username/password:
+Create an account on Multi Variant Fishtest choosing an username/password:
 
 http://35.161.250.236:6543/signup
 
 ## Debian/Ubuntu
 
-To use fishtest on a minimal Debian/Ubuntu Server install these packages:
+Install the required packages:
 ```
 sudo apt update -y
-sudo apt install -y python build-essential unzip
+sudo apt install -y build-essential unzip
 ```
 Ubuntu 16.04 is not suggested, the Stockfish tuning branch triggers a gcc bug. As workaround write a custom_make.txt with  `make build (...)` instead of `make profile-build (...)` but this slow down a bit the worker.
 
@@ -27,7 +27,7 @@ sudo -i -u mvfishtest unzip master.zip
 
 ## Launching the worker
 
-To run the worker with the output in console, write this mvfishtest.sh
+Use this script to run the worker with the output in console: 
 
 ```bash
 #!/bin/bash
@@ -50,18 +50,18 @@ For the first execution the three parameters are mandatory:
 bash mvfishtest.sh <n_cores> <username> <password>
 ```
 
-Starting from the second execution simply run:
+Starting from the second execution simply run the script or without parameters or with a different number of cores:
 ```
-bash mvfishtest.sh
+bash mvfishtest.sh [<n_cores>]
 ```
 
 
-## Running the worker on RHEL/CentOS
-Since the default version of GCC does not support C++11, you can install the developer toolset, which adds a newer version of GCC. Follow the instructions for your OS:
+## RHEL/CentOS
+The default version of GCC does not support C++11, you must install the developer toolset, which adds a newer version of GCC. Follow the instructions for your Linux distribution:
 
 https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
-Then write this modified script mvfishtest.sh:
+Use this script to run the worker with the output in console: 
 ```bash
 #!/bin/bash
 # usage: mvfishtest.sh  [<n_cores> <username> <password>]
