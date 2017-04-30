@@ -7,9 +7,9 @@ Astonishingly Stockfish got a 3-4% speedup when running as Linux application in 
 
 If you are not a Linux user, please don't try this at home, and use the following instructions.
 
-## Get username/password for fishnet
+## Get username/password for Multi Variant Fishtest
 
-Create an account on fishtest choosing an username/password:
+Create an account on Multi Variant Fishtest choosing an username/password:
 
 http://35.161.250.236:6543/signup
 
