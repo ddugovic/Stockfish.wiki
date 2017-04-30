@@ -15,21 +15,21 @@ Multi Variant Stockfish is currently used in these [lichess.org](https://en.lich
 - [fishnet: distributed Stockfish analysis for lichess.org](https://github.com/niklasf/fishnet): as engine running on contributed remote servers for games analysis on lichess.org
 - [PNaCl Stockfish](https://github.com/niklasf/stockfish.pexe): as engine running in Chrome browser for your personal games analysis
 
-If you are interested to play only Chess and/or Chess960, or to play Chess and/or Chess960 at maximum strength level possible, simply use Official Stockfish. Multi Variant Stockfish, though using the same code base, is a bit slower.
+If you are interested to play only Chess and/or Chess960, or to play Chess and/or Chess960 at maximum strength level possible, simply use Official Stockfish. Multi Variant Stockfish, though using the same code base for Chess and Chess960, is a bit slower.
 
-## Multi Variant Stockfish project goal and workflow
+## Multi Variant Stockfish: goal and workflow
 
 The project has the goal to develop and to improve the playing strength of some chess variants not already played natively by Stockfish.
 
-Each patch with a new idea or an improvement for a variant, is tested with Multi Variant Fishtest, in order to merge only code statistically proved to improve the variant playing strength.
+Each patch, with a new idea or an improvement for a variant, is tested with [Multi Variant Fishtest](https://github.com/ianfab/fishtest), in order to merge only code statistically proved to improve the variant playing strength.
 
 Once at month the maintainers will merge the Official Stockfish new patches to keep up to date also the playing strength for Chess and Chess960, and will start, for each variant, a regression test:
-- to measure the improvement of the playing strength of the variant thanks to the patches committed to Multi Variant Stockfish.
-- to spot up some upstream patches that could be a regression for the variant.
+- to measure the improvement of the playing strength of the variant: usually the improvement is due to the patches tested with Multi Variant Fishtest, though also the upstream patches could give some improvement from time to time.
+- to spot up some upstream patches that could be a big regression for the variant.
 
 ## How Multi Variant Fishtest works
 
-[Multi Variant Fishtest](https://github.com/ianfab/fishtest) is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
+Multi Variant Fishtest, a fork of [Fishtest](https://github.com/glinscott/fishtest), is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
 
 http://35.161.250.236:6543/tests
 
@@ -42,7 +42,7 @@ The fishtest worker:
 
 ## How to contribute
 
-If you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
+If you are a developer, fork [Multi Variant Stockfish](https://github.com/ddugovic/Stockfish) and contribute some patches for  some variants, following the instructions in [[Creating my first test]] to submit tests.
 You can also contribute to improve [Multi Variant Fishtest](https://github.com/ianfab/fishtest), to test a patch locally on your computer simply follow [[Installing a development multi variant fishtest server on Ubuntu]].
 
 Even if you don't know programming yet, you can help the Multi Variant Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
