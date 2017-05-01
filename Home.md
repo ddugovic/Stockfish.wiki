@@ -29,7 +29,7 @@ Once at month the maintainers will merge the Official Stockfish new patches to k
 
 ## How Multi Variant Fishtest works
 
-Multi Variant Fishtest, a fork of [Fishtest](https://github.com/glinscott/fishtest), is a distributed tasks queue for testing new ideas and improvements for Multi Variant Stockfish, the main instance is:
+Multi Variant Fishtest, a fork of [Fishtest](https://github.com/glinscott/fishtest), is a distributed tasks queue for testing new ideas and improvements for multi variant chess engine through self playing. The main instance for Multi Variant Stockfish is:
 
 http://35.161.250.236:6543/tests
 
@@ -39,6 +39,13 @@ The fishtest worker:
 - automatically connects to the server to download: a chess opening book, the [cutechess-cli](https://github.com/ddugovic/Stockfish/wiki/How-To-build-cutechess-with-Qt-5-static) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform.
 - starts a batch of games using cutechess-cli.
 - uploads the games results on the server.
+
+The fishtest server:
+- provides several test templates to generate tests for the patches.
+- manages the queue of the tests according customizable priorities.
+- computes several probabilistic values from the game results sent by the workers.
+- updates and publishes the results of ongoing tests.
+- stops tests according some bounds and publishes the final tests results.
 
 ## How to contribute
 
