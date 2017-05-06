@@ -22,7 +22,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
   C:/msys32/mingw32/qt5-static/bin/qmake.exe -config release
-  make
+  make -j 4
   strip projects/cli/cutechess-cli.exe
   strip projects/gui/cutechess.exe
   ```
@@ -43,7 +43,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
   C:/msys64/mingw64/qt5-static/bin/qmake.exe -config release
-  make
+  make -j 4
   strip projects/cli/cutechess-cli.exe
   strip projects/gui/cutechess.exe
   ```
