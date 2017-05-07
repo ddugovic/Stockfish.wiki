@@ -9,7 +9,7 @@ http://35.161.250.236:6543/signup
 Install the required packages:
 ```
 sudo apt update -y
-sudo apt install -y build-essential unzip
+sudo apt install -y python build-essential unzip
 ```
 Ubuntu 16.04 is not suggested, the Stockfish tuning branch triggers a gcc bug. As workaround write a custom_make.txt with  `make build (...)` instead of `make profile-build (...)` but this slow down a bit the worker.
 
