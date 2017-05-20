@@ -91,7 +91,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 # Advanced topics
 ## Using other MinGW-w64 with MSYS2
 It's possible to use other versions of MinGW-w64 with MSYS2, here the instruction for Windows 64 bit.
-1. download [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev0.7z), extract the mingw64 folder renaming it to mingw64-710, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
+1. download [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-710*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
 2. write this script
    ```bash
    # set PATH so to use GCC 7.1.0
