@@ -1,6 +1,6 @@
 ## Welcome to the Multi Variant Stockfish Wiki!
 
-Multi Variant Stockfish is a [Stockfish](https://github.com/official-stockfish/Stockfish) fork specialized to play chess and some chess [variants](https://en.lichess.org/variant):
+Multi Variant Stockfish is a [Official Stockfish](https://github.com/official-stockfish/Stockfish) fork specialized to play chess and some chess [variants](https://en.lichess.org/variant):
 - [Crazyhouse](https://en.lichess.org/variant/crazyhouse)
 - [Atomic](https://en.lichess.org/variant/atomic)
 - [Horde](https://en.lichess.org/variant/horde)
