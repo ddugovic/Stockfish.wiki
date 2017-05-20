@@ -98,8 +98,10 @@ It's possible to use other versions of MinGW-w64 with MSYS2, here the instructio
    # use this command: source use_gcc710.sh
    if [ -d "C:\msys64\mingw64-710\bin" ] ; then
      PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   else
+     echo "folder error"
    fi
    ```
 3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc710.sh`
-4. verify with the command `gcc -v`
+4. verify with the command `gcc -v` taht you are using the intended MinGW-w64
 
