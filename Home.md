@@ -55,5 +55,4 @@ You can also contribute to improve [Multi Variant Fishtest](https://github.com/i
 Even if you don't know programming yet, you can help the Multi Variant Stockfish developers to improve the chess engine by connecting your computer to the Multi Variant Fishtest following these instructions:
 - [[Running the worker on Linux]]
 - [[Running the worker on Windows]]
-
-
+- [[Running the worker on AWS EC2]]
