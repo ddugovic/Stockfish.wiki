@@ -101,7 +101,7 @@ Ignore the wide variety of options offered by AWS, the defaults will work fine.
   5. Click **Launch**
   6. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green : 'active'.
 
-### Manage your instance
+## Manage your worker/instance
    1. See http://35.161.250.236:6543/tests .  Within a few minutes of your spot instance starting, your username should appear in the list of Active machines (with one or more workers depending on the choice of partition in the script, and provided there are pending/running tests).  The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
    2. The instance will be terminated if no tests are available, or if fishtest is down.
    3. To manually terminate a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
