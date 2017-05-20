@@ -33,7 +33,7 @@ MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibil
 MSYS2 provides 3 different shells:
 * *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
 * *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
-* *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
+* *MSYS2 MSYS*, used to build MSYS2 core packages. You can use this shell to compile with other MinGW-w64, view below the [instructions](https://github.com/ddugovic/Stockfish/wiki/Running-the-worker-on-Windows/using-other-mingw-w64-with-msys2)
 
 The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
  (*C:\msys32* for 32 bit Windows)
@@ -50,17 +50,17 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 ## Launching the worker
 1. in *fishtest-master/worker* directory, create a text file named *fishtest.bat* and copy in it the text below (write the \<n_cores\> that you want dedicate to fishtest, and your fishtest's \<username\> and \<password\>)
   * 64 bit Windows:
-  ```
-  @echo off
-  SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
-  ```
+    ```
+    @echo off
+    SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
+    cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+    ```
   * 32 bit Windows:
-  ```
-  @echo off
-  SET PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
-  ```
+    ```
+    @echo off
+    SET PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
+    cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+    ```
 
 2. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_jobs>` to lower the compile time, use all the cores to speedup the building process):
  * 32 bit Windows:
@@ -87,3 +87,19 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
     make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_jobs>
    ``
 3. start the worker executing *fishtest.bat* (e.g double click on *fishtest.bat*)
+
+# Advanced topics
+## Using other MinGW-w64 with MSYS2
+It's possible to use other versions of MinGW-w64 with MSYS2, here the instruction for Windows 64 bit.
+1. download [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev0.7z), extract the mingw64 folder renaming it to mingw64-710, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
+2. write this script
+   ```bash
+   # set PATH so to use GCC 7.1.0
+   # use this command: source use_gcc710.sh
+   if [ -d "C:\msys64\mingw64-710\bin" ] ; then
+     PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   fi
+   ```
+3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc710.sh`
+4. verify with the command `gcc -v`
+
