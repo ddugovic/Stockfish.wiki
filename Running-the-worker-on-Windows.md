@@ -33,7 +33,7 @@ MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibil
 MSYS2 provides 3 different shells:
 * *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
 * *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
-* *MSYS2 MSYS*, used to build MSYS2 core packages. You can use this shell to compile with other MinGW-w64, view below the [instructions](https://github.com/ddugovic/Stockfish/wiki/Running-the-worker-on-Windows/using-other-mingw-w64-with-msys2)
+* *MSYS2 MSYS*, used to build MSYS2 core packages. You can use this shell to compile with other MinGW-w64, view below the [instructions](#using-other-mingw-w64-with-msys2)
 
 The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
  (*C:\msys32* for 32 bit Windows)
