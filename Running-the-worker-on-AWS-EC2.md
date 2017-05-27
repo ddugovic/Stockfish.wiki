@@ -21,7 +21,7 @@ Ignore the wide variety of options offered by AWS, the defaults will work fine.
    2. **Target capacity** start with 1. The maximum AWS allows by default is 20, but new AWS users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
    3. **AMI: Canonical, Ubuntu, 14.04 LTS**.  Don't choose Ubuntu 16.04 LTS because the tuning branch triggers a GCC bug.
    4. **Instance type: c4.8xlarge**. It is essential to take this high-quality instance type.
-   5. **Maximum price: set your max price** up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.35-0.5$/hour seems to work well.
+   5. **Maximum price: set your max price** up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.30-0.45$/hour seems to work well.
    6. A crucial step, fill the **User data** section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
         
         ```bash
