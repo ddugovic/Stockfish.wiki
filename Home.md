@@ -43,9 +43,9 @@ The fishtest worker:
 The fishtest server:
 - provides several test templates to generate tests for the patches.
 - manages the queue of the tests according customizable priorities.
-- computes several probabilistic values from the game results sent by the workers.
+- computes statistics from the game results sent by the workers.
 - updates and publishes the results of ongoing tests.
-- stops tests according some bounds and publishes the final tests results.
+- stops tests when they are statistically significant and publishes the final tests results.
 
 ## How to contribute
 
