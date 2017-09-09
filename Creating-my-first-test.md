@@ -11,7 +11,7 @@
 * Ideally consist of a single commit, consider rebasing your branch if it has a long history.
 * Employ a coding style that is similar to surrounding code, including white space.
 * Pass [continuous integration testing](https://github.com/ddugovic/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
-* The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. For the latter, it should also be indicated for which variant(s) functionality is changed.
 * All patches that require testing (see below), also report the results obtained in [multi variant fishtest](http://35.161.250.236:6543/tests) at STC and LTC. e.g.
 ````
 STC:
@@ -123,8 +123,11 @@ git push origin master --force
 ### Standard tests
 
 1. Go to http://35.161.250.236:6543/tests/run
-1. Fill in test branch `passed_pawns` and test signature `4190940`
+1. Select the variant for which the patch is to be tested.
+1. Fill in test branch `passed_pawns` and (standard chess) test signature `4190940`
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
+1. Check whether base and test signatures are the same, since patches for variants should not affect standard chess functionality.
+1. Set the opening book. If you have already set the variant, you can use the "auto" button to auto-select an opening book that matches the variant. The opening book's name must match one of the files in https://github.com/ianfab/books. Due to differences in [FEN formats](https://github.com/ddugovic/Stockfish/wiki/FEN-extensions) and variant rules, the books can usually only be used for variant that they are named after.
 1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
@@ -134,18 +137,19 @@ git push origin master --force
 
 ### SPSA tests
 1. Go to http://35.161.250.236:6543/tests/run
+1. Select the variant for which the tuning should be performed.
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
-1. Change `Test options` to read `Hash=128 nodestime=600`
-1. Set the time control to `20+0.2`
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
-
- Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
+**Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.**
 1. Leave "SPSA clipping" and "SPSA rounding" at their defaults ("old" and "deterministic") unless you have tried the defaults already and seen poor convergence.  These are experimental options which should be used with care; for more details please see https://groups.google.com/forum/#!topic/fishcooking/LT55ExR0m9U
+1. Set the opening book. See the above section for details.
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
 
- Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
+1. When your tuning session is finished and you want to apply the tuned values to your repository, you can use https://github.com/ianfab/fishutils to avoid having to manually copy the values.
+
+Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
 
 ## Testing methodology (or when should I change the standard parameters for tests?)
 
@@ -178,8 +182,8 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
    - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
 
-1. STC: SPRT(0, 4)
-1. LTC: SPRT(0, 4)
+1. STC: SPRT(0, 8)
+1. LTC: SPRT(0, 8)
 
 
 ### No-regression tests
