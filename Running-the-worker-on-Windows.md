@@ -83,8 +83,8 @@ It's possible to use other versions of MinGW-w64 with MSYS2 for compilation task
    ```bash
    # set PATH so to use GCC 7.1.0
    # use this command: source use_gcc710.sh
-   if [ -d "C:\msys64\mingw64-710\bin" ] ; then
-     PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   if [ -d "/mingw64-710/bin" ] ; then
+     PATH="/mingw64-710/bin:${PATH}"
    else
      echo "folder error"
    fi
