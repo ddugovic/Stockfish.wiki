@@ -63,7 +63,8 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
     cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
     ```
 2. start the worker executing *fishtest.bat* (e.g double click on *fishtest.bat*)
-Note: the startup batch script expects the packages installation with the default setting. A custom installation requires the update of the path. Spaces in the path name can be a problem.
+
+**Note**: the startup batch script expects the packages installation with the default setting. A custom installation requires the update of the path. Spaces in the path name can be a problem.
 
 
 # Advanced topics
