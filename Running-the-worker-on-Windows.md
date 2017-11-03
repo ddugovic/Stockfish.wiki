@@ -16,13 +16,13 @@ http://35.161.250.236:6543/signup
 
 ## Setup Python on Windows
 
-Install Python 2.7.x (not 3.x series), choose 32 or 64 bit according your Windows version:
+Install Python 2.7.x (not 3.x series) using the default setting, choose 32 or 64 bit according your Windows version:
 * [Python 2.7.13 32-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.msi)
 * [Python 2.7.13 64-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.amd64.msi)
 
 ## Setup Fishtest
 
-Download Fishtest directly from Github and unzip the archive:
+Download Fishtest directly from Github and unzip the archive in C: drive:
 
 https://github.com/ianfab/fishtest/archive/master.zip
 
@@ -41,7 +41,7 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
 
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
-1. download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages (simply: a. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button b. open a *MSYS2 MinGW 64-bit* shell and update the others packages executing `pacman -Syuu`)
+1. download and install [MSYS2](http://msys2.github.io/) using the default setting, use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages (simply: a. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button b. open a *MSYS2 MinGW 64-bit* shell and update the others packages executing `pacman -Syuu`)
 
 2. install *make* and *MinGW-w64* packages (64 bit or 32 bit according your operating system):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
@@ -63,6 +63,8 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
     cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
     ```
 2. start the worker executing *fishtest.bat* (e.g double click on *fishtest.bat*)
+Note: the startup batch script expects the packages installation with the default setting. A custom installation requires the update of the path. Spaces in the path name can be a problem.
+
 
 # Advanced topics
 
