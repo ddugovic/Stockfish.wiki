@@ -70,6 +70,33 @@ Be sure to have the folder `C:\msys64\mingw64\bin`
 
 **Note**: the startup batch script expects the packages installation with the default setting. A custom installation requires the update of the path. Spaces in the path name can be a problem.
 
+## Override default make command
+
+If default make command is not suitable for you, you can create a `custom_make.txt` file in *C:\fishtest-master\worker* directory, containing a single line command that fishtest will run to compile the sources (you can also add the flag -j <n_jobs> to lower the compile time, use all the cores to speedup the building process). View below some examples:
+
+ * 32 bit Windows:
+
+   ``
+    make profile-build ARCH=x86-32 COMP=mingw -j <n_jobs>
+   ``
+
+ * old CPU:
+
+   ``
+    make profile-build ARCH=x86-64 COMP=mingw -j <n_jobs>
+   ``
+
+ * Sandy Bridge and Ivy Bridge CPU:
+
+   ``
+     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
+   ``
+
+ * Haswell and later CPU:
+
+   ``
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_jobs>
+   ``
 
 # Advanced topics
 
