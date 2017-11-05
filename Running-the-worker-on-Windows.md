@@ -17,8 +17,8 @@ http://35.161.250.236:6543/signup
 ## Setup Python on Windows
 
 Install Python 2.7.x (not 3.x series) using the default setting, choose 32 or 64 bit according your Windows version:
-* [Python 2.7.13 32-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.msi)
-* [Python 2.7.13 64-bit](https://www.python.org/ftp/python/2.7.13/python-2.7.13.amd64.msi)
+* [Python 2.7.14 64-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.amd64.msi)
+* [Python 2.7.14 32-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.msi)
 
 Be sure to have the file `C:\Python27\python.exe`
 
@@ -72,7 +72,7 @@ Be sure to have the folder `C:\msys64\mingw64\bin`
 
 ## Override default make command
 
-If default make command is not suitable for you, you can create a `custom_make.txt` file in *C:\fishtest-master\worker* directory, containing a single line command that fishtest will run to compile the sources (you can also add the flag -j <n_jobs> to lower the compile time, use all the cores to speedup the building process). View below some examples:
+If default make command is not suitable for you, you can create a `custom_make.txt` file in *C:\fishtest-master\worker* directory, containing a single line command that fishtest will run to compile the sources (you can also add the flag -j <n_jobs> to lower the compile time, replace <n_jobs> with the number of cores to be used during the compile to speedup the building process). View below some examples:
 
  * 32 bit Windows:
 
