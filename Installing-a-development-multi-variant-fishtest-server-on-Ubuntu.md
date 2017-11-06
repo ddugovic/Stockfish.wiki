@@ -1,4 +1,4 @@
-Instructions to install a development multi variant fishtest server, tested working with Ubuntu from 15.10 to 17.04.
+Instructions to install a development multi variant fishtest server, tested working with Ubuntu from 15.10 to 17.10.
 
 1. Make a clean install of Ubuntu (virtual machine, cloud instance, lxd etc.)
 2. Login to Ubuntu and write this script *setup-fishtest.sh*
