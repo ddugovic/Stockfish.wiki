@@ -9,6 +9,10 @@ Multi Variant Stockfish is a fork of [Official Stockfish](https://github.com/off
 - [Giveaway](https://en.lichess.org/variant/antichess)
 - [Three-Check](https://en.lichess.org/variant/threeCheck)
 - [Chess960](https://en.lichess.org/variant/chess960) (played natively by Official Stockfish)
+- [Losers](https://en.wikipedia.org/wiki/Losing_Chess#Variants_in_The_Encyclopedia_of_Chess_Variants) (wild17 on ICC)
+- [Extinction](https://en.wikipedia.org/wiki/Extinction_chess)
+- [Grid](https://en.wikipedia.org/wiki/Grid_chess)
+- [Two kings](http://www.chessvariants.com/winning.dir/twokings.html) (wild9 on ICC)
 
 Multi Variant Stockfish is currently used in these [lichess.org](https://en.lichess.org/) projects: 
 - [lichess.org custom Stockfish](https://github.com/niklasf/Stockfish): as engine used to play against the users on lichess.org
