@@ -1,7 +1,7 @@
-# Building on Windows
+## Building on Windows
 To build Multi Variant Stockfish on Windows you need MinGW-w64 & MSYS2, if you have already installed them for fishtest, simply skip the following paragraph.
 
-## MinGW-w64 & MSYS2 install
+### MinGW-w64 & MSYS2 install
 MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses *pacman* (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
 
 MSYS2 provides 3 different shells:
@@ -18,7 +18,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default setting,
 
 Be sure to have the folder `C:\msys64\mingw64\bin`
 
-## Running the building script
+### Running the building script
 1. write with a text editor the file *C:\msys64\home\\<your_username>\makefish.sh* (check the folder in *C:\msys64\home* if you don't know your username) copying the text below
 
 ```bash
@@ -67,7 +67,7 @@ cd
 4. start the building script with `bash makefish.sh`
 
 
-# Building on Linux
+## Building on Linux
 1. copy and paste the text in a *makefish.sh* file
 
 ```bash
