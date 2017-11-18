@@ -21,7 +21,7 @@ Multi Variant Stockfish is currently used in these [lichess.org](https://en.lich
 
 If you are interested to play only Chess and/or Chess960, or to play Chess and/or Chess960 at maximum strength level possible, simply use Official Stockfish. Multi Variant Stockfish, though using the same code base for Chess and Chess960, is a bit slower.
 
-If you are interested to play with Multi Variant Stockfish, compile yourself a binary following [[Building Multi Variant Stockfish]] or download a pre-built executable according your OS and CPU architecture:
+If you are interested to play with Multi Variant Stockfish, compile yourself a binary following [[Building Multi Variant Stockfish]] or download, according your OS and CPU architecture, the latest development snapshot build:
 
 Operating System | Status | profile-build
 --- | --- | ---
