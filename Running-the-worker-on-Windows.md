@@ -53,7 +53,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 Be sure to have the folder `C:\msys64\mingw64\bin`
 
 ## Launching the worker
-1. in *C:\fishtest-master\worker* directory, create a text file named *mvfishtest.bat* and copy in it the text below (replace \<n_cores\> with the number of cores that you want dedicate to fishtest, \<username\> and \<password\> with your fishtest's username and password. Write the username/password within a couple of double quotes if it contains some special characters)
+1. in *C:\fishtest-master\worker* directory, create a text file named *mvfishtest.bat* and copy in it the text below (replace \<n_cores\> with the number of cores that you want to dedicate to fishtest, \<username\> and \<password\> with your fishtest's username and password. Write the username/password within a couple of double quotes if it contains some special characters)
   * 64 bit Windows:
     ```bat
     @echo off
@@ -66,7 +66,7 @@ Be sure to have the folder `C:\msys64\mingw64\bin`
     SET PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
     cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
     ```
-2. start the worker executing *mvfishtest.bat* (e.g double click on *mvfishtest.bat*)
+2. start the worker executing *mvfishtest.bat* (e.g. double click on *mvfishtest.bat*)
 
 **Note**: the startup batch script expects the packages installation with the default setting. A custom installation requires the update of the path. Spaces in the path name can be a problem.
 
