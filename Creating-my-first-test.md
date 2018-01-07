@@ -60,7 +60,7 @@ git push origin master --force
 ### Tuning with SPSA
 
 1. In terminal, browse to the Stockfish folder
-2. Add the official repo as remote with `git remote add upstream https://github.com/ddugovic/Stockfish.git`
+2. Add the official repo as remote with `git remote add upstream https://github.com/official-stockfish/Stockfish.git`
 3. Create your branch using this command `git fetch upstream tune:my_tuning_branch`. Change `my_tuning_branch` to whatever you want to name your branch.
 4. Switch to your newly created branch `git checkout my_tuning_branch`
 5. Remove `const` qualifiers from the variables in the source code that you want to tune.
