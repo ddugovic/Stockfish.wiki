@@ -40,6 +40,23 @@ Once at month the maintainers will merge the Official Stockfish new patches to k
 - to measure the improvement of the playing strength of the variant: usually the improvement is due to the patches tested with Multi Variant Fishtest, though also the upstream patches could give some improvement from time to time.
 - to spot up some upstream patches that could be a big regression for the variant.
 
+
+## Multi Variant Stockfish: usage
+
+The only new parameter introduced for variant play is `UCI_Variant`.  Here is an example (type `uci` for a list of all parameters):
+
+```
+$ ./stockfish
+Stockfish 2018-03-10 64 BMI2 Multi-Variant by D. Dugovic, F. Fichter et al.
+setoption name UCI_Variant value crazyhouse
+info string variant crazyhouse startpos rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR[] w KQkq - 0 1
+position startpos
+go depth 1
+info depth 1 seldepth 1 multipv 1 score cp 194 nodes 20 nps 10000 tbhits 0 time 2 pv e2e3
+bestmove e2e3
+```
+
+
 ## How Multi Variant Fishtest works
 
 Multi Variant Fishtest, a fork of [Fishtest](https://github.com/glinscott/fishtest), is a distributed tasks queue for testing new ideas and improvements for multi variant chess engines through self playing. The main instance for Multi Variant Stockfish is:
