@@ -43,7 +43,7 @@ Once at month the maintainers will merge the Official Stockfish new patches to k
 
 ## Multi Variant Stockfish: usage
 
-The only new parameter introduced for variant play is `UCI_Variant`.  Here is an example (type `uci` for a list of all parameters):
+The only new parameter is `UCI_Variant`.  Here is an example (type `uci` for a list of all parameters):
 
 ```
 $ ./stockfish
