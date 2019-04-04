@@ -56,6 +56,7 @@ info depth 1 seldepth 1 multipv 1 score cp 194 nodes 20 nps 10000 tbhits 0 time 
 bestmove e2e3
 ```
 
+An example consumer can be found at https://github.com/ddugovic/lichess-bot-1/tree/variant
 
 ## How Multi Variant Fishtest works
 
