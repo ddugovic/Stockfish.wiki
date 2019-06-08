@@ -56,7 +56,7 @@ info depth 1 seldepth 1 multipv 1 score cp 194 nodes 20 nps 10000 tbhits 0 time 
 bestmove e2e3
 ```
 
-An example consumer can be found at https://github.com/rpdelaney/python-chess-annotator
+A Python consumer can be found at https://github.com/rpdelaney/python-chess-annotator . UCI-compatible GUIs which implement the UCI_Variant option can be found at https://github.com/cutechess/cutechess/releases and http://hgm.nubati.net/WinBoard-AA.zip .
 
 ## How Multi Variant Fishtest works
 
