@@ -61,7 +61,7 @@ A Python consumer can be found at https://github.com/rpdelaney/python-chess-anno
 UCI-compatible GUIs which implement the UCI_Variant option can be found at:
 - CuteChess: https://github.com/cutechess/cutechess/releases
 - PyChess: https://github.com/pychess/pychess/releases
-- WinBoard: http://hgm.nubati.net/WinBoard-AA.zip
+- WinBoard: http://hgm.nubati.net/WinBoard-AA.zip or http://open-aurec.com/wbforum/viewtopic.php?f=19&t=53680 or [source](http://hgm.nubati.net/cgi-bin/gitweb.cgi)
 
 ## How Multi Variant Fishtest works
 
