@@ -3,7 +3,7 @@
 ### Windows Subsystem for Linux
 If you know Linux and you have a supported Windows platform, you can run the worker:
 * enabling [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (suggested Ubuntu 20.04), and
-* simply following the [[Worker setup on Linux]]
+* simply following the [[Running the worker on Linux]]
 
 If you are not a Linux user use the following instructions.
 
